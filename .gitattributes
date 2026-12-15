@@ -1,0 +1,2 @@
+UAS_KLASIFIKASICNN/covtype.csv filter=lfs diff=lfs merge=lfs -text
+UAS_KLASIFIKASICNN/hasil_uas/hasil_preprocessing.csv filter=lfs diff=lfs merge=lfs -text

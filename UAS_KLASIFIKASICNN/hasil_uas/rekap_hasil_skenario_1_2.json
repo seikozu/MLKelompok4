@@ -1,0 +1,29 @@
+[
+  {
+    "Skenario": "Skenario 1 : Baseline (MinMaxScaler + CNN)",
+    "Jumlah Fitur": 54,
+    "Akurasi": 0.9095,
+    "Presisi (macro)": 0.8788,
+    "Recall (macro)": 0.8534,
+    "Presisi (weighted)": 0.9097,
+    "Recall (weighted)": 0.9095,
+    "AUC (OvR macro)": 0.9934,
+    "Waktu Training (detik)": 929.28,
+    "Waktu Testing (detik)": 1.93,
+    "Epoch Berjalan": 30
+  },
+  {
+    "Skenario": "Skenario 2 : Ekstraksi Fitur PCA (25 komponen) + CNN",
+    "Jumlah Fitur": 25,
+    "Akurasi": 0.8796,
+    "Presisi (macro)": 0.8293,
+    "Recall (macro)": 0.7933,
+    "Presisi (weighted)": 0.8795,
+    "Recall (weighted)": 0.8796,
+    "AUC (OvR macro)": 0.9879,
+    "Waktu Training (detik)": 382.64,
+    "Waktu Testing (detik)": 1.1,
+    "Epoch Berjalan": 30,
+    "Waktu PCA (detik)": 0.11
+  }
+]

@@ -1,0 +1,3 @@
+Skenario,Jumlah Fitur,Akurasi,Presisi (macro),Recall (macro),Presisi (weighted),Recall (weighted),AUC (OvR macro),Waktu Training (detik),Waktu Testing (detik),Epoch Berjalan,Waktu PCA (detik)
+Skenario 1 : Baseline (MinMaxScaler + CNN),54,0.9095,0.8788,0.8534,0.9097,0.9095,0.9934,929.28,1.93,30,
+Skenario 2 : Ekstraksi Fitur PCA (25 komponen) + CNN,25,0.8796,0.8293,0.7933,0.8795,0.8796,0.9879,382.64,1.1,30,0.11
