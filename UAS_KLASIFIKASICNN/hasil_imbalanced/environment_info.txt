@@ -1,0 +1,8 @@
+Python: 3.10.6
+Platform: Windows-10-10.0.26300-SP0
+CPU: 12
+NumPy: 2.2.6
+Pandas: 2.3.3
+Scikit-learn: 1.7.2
+Imbalanced-learn: 0.14.2
+TensorFlow: NOT INSTALLED (download stalled)
