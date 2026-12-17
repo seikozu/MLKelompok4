@@ -1,0 +1,14 @@
+{
+  "mode": "full_experiment",
+  "random_state": 42,
+  "test_size": 0.2,
+  "val_size": 0.1,
+  "epochs": 30,
+  "batch_size": 1024,
+  "learning_rate": 0.001,
+  "sampling_strategy": "auto",
+  "missing_values_awal": 0,
+  "train_fit_samples": 418328,
+  "val_samples": 46481,
+  "test_samples": 116203
+}

@@ -1,0 +1,12 @@
+{
+  "Akurasi": 0.9098,
+  "Balanced_Accuracy": 0.8547,
+  "Presisi_Macro": 0.8865,
+  "Recall_Macro": 0.8547,
+  "F1_Macro": 0.8697,
+  "Presisi_Weighted": 0.9103,
+  "Recall_Weighted": 0.9098,
+  "F1_Weighted": 0.9094,
+  "ROC_AUC_Macro": 0.9933,
+  "ROC_AUC_Weighted": 0.9843
+}

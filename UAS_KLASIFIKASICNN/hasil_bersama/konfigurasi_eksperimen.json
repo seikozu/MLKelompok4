@@ -1,0 +1,16 @@
+{
+  "dataset": "covtype.csv",
+  "target_col": "Cover_Type",
+  "random_state": 42,
+  "test_size": 0.2,
+  "val_size_from_train": 0.1,
+  "chi2_k": 25,
+  "ros_sampling_strategy": "auto",
+  "rus_sampling_strategy": "auto",
+  "epochs": 30,
+  "batch_size": 1024,
+  "learning_rate": 0.001,
+  "optimizer": "Adam",
+  "loss": "sparse_categorical_crossentropy",
+  "dtype": "float32"
+}

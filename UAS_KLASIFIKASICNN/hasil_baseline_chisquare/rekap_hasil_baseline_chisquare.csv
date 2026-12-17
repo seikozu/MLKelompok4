@@ -1,0 +1,3 @@
+Nomor_Skenario,Skenario,Jumlah_Fitur,Jumlah_Data_Training,Akurasi,Balanced_Accuracy,Presisi_Macro,Recall_Macro,F1_Macro,Presisi_Weighted,Recall_Weighted,F1_Weighted,ROC_AUC_Macro,ROC_AUC_Weighted,Waktu_Training_detik,Waktu_Testing_detik,Status_Eksperimen
+1,Skenario 1 : Baseline (MinMaxScaler + 1D CNN),54,418328,0.9098,0.8547,0.8865,0.8547,0.8697,0.9103,0.9098,0.9094,0.9933,0.9843,1788.77,4.18,COMPLETED
+2,Skenario 2 : Chi-square (25 fitur) + 1D CNN,25,418328,0.7683,0.6146,0.7432,0.6146,0.6606,0.7668,0.7683,0.7642,0.9603,0.9081,859.09,2.19,COMPLETED

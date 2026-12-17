@@ -1,0 +1,40 @@
+[
+  {
+    "Nomor_Skenario": 1,
+    "Skenario": "Skenario 1 : Baseline (MinMaxScaler + 1D CNN)",
+    "Jumlah_Fitur": 54,
+    "Jumlah_Data_Training": 418328,
+    "Akurasi": 0.9098,
+    "Balanced_Accuracy": 0.8547,
+    "Presisi_Macro": 0.8865,
+    "Recall_Macro": 0.8547,
+    "F1_Macro": 0.8697,
+    "Presisi_Weighted": 0.9103,
+    "Recall_Weighted": 0.9098,
+    "F1_Weighted": 0.9094,
+    "ROC_AUC_Macro": 0.9933,
+    "ROC_AUC_Weighted": 0.9843,
+    "Waktu_Training_detik": 1788.77,
+    "Waktu_Testing_detik": 4.18,
+    "Status_Eksperimen": "COMPLETED"
+  },
+  {
+    "Nomor_Skenario": 2,
+    "Skenario": "Skenario 2 : Chi-square (25 fitur) + 1D CNN",
+    "Jumlah_Fitur": 25,
+    "Jumlah_Data_Training": 418328,
+    "Akurasi": 0.7683,
+    "Balanced_Accuracy": 0.6146,
+    "Presisi_Macro": 0.7432,
+    "Recall_Macro": 0.6146,
+    "F1_Macro": 0.6606,
+    "Presisi_Weighted": 0.7668,
+    "Recall_Weighted": 0.7683,
+    "F1_Weighted": 0.7642,
+    "ROC_AUC_Macro": 0.9603,
+    "ROC_AUC_Weighted": 0.9081,
+    "Waktu_Training_detik": 859.09,
+    "Waktu_Testing_detik": 2.19,
+    "Status_Eksperimen": "COMPLETED"
+  }
+]

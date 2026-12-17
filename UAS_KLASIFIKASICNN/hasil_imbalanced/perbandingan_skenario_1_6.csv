@@ -1,7 +1,5 @@
 Nomor_Skenario,Skenario,Feature_Selection,Resampling_Method,Jumlah_Fitur,Jumlah_Sampel_Training,Akurasi,Balanced_Accuracy,Presisi (macro),Recall (macro),F1-score (macro),F1-score (weighted),Waktu_Training_detik,Total_Waktu_detik,Status_Eksperimen
-1,Skenario 1 : Baseline (MinMaxScaler + CNN),Tidak Ada,Tidak Ada,54,464809,0.9095,,0.8788,0.8534,,,929.28,929.28,COMPLETED (Orang A)
-2,Skenario 2 : Ekstraksi Fitur PCA (25 komponen) + CNN,PCA (25 komponen),Tidak Ada,25,464809,0.8796,,0.8293,0.7933,,,382.64,382.64,COMPLETED (Orang A)
-3,Skenario 3 : Random Oversampling (ROS) + 1D CNN,Tidak Ada (54 fitur),RandomOverSampler (auto),54,1427832,,,,,,,,,PENDING (TensorFlow belum terpasang)
-4,Skenario 4 : Random Undersampling (RUS) + 1D CNN,Tidak Ada (54 fitur),RandomUnderSampler (auto),54,13846,,,,,,,,,PENDING (TensorFlow belum terpasang)
-5,Skenario 5 : Chi-square + ROS + 1D CNN,Chi-square,RandomOverSampler,,,,,,,,,,PENDING
-6,Skenario 6 : Chi-square + RUS + 1D CNN,Chi-square,RandomUnderSampler,,,,,,,,,,PENDING
+3,Skenario 3 : Random Oversampling (ROS) + 1D CNN,Tidak Ada (54 fitur),RandomOverSampler (auto),54.0,1427832.0,0.8812,0.9364,0.8027,0.9364,0.8525,0.8835,4924.88,4932.59,COMPLETED
+4,Skenario 4 : Random Undersampling (RUS) + 1D CNN,Tidak Ada (54 fitur),RandomUnderSampler (auto),54.0,13846.0,0.6243,0.7642,0.4859,0.7642,0.5333,0.6489,61.55,68.31,COMPLETED
+5,Skenario 5 : Chi-square + ROS + 1D CNN,Chi-square,RandomOverSampler,,,,,,,,,,,PENDING
+6,Skenario 6 : Chi-square + RUS + 1D CNN,Chi-square,RandomUnderSampler,,,,,,,,,,,PENDING

@@ -36,6 +36,7 @@ from imblearn.over_sampling import RandomOverSampler
 from imblearn.under_sampling import RandomUnderSampler
 from sklearn.metrics import (
     accuracy_score,
+    auc,
     balanced_accuracy_score,
     classification_report,
     confusion_matrix,
@@ -43,9 +44,10 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
     roc_auc_score,
+    roc_curve,
 )
 from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import MinMaxScaler, OrdinalEncoder
+from sklearn.preprocessing import MinMaxScaler, OrdinalEncoder, label_binarize
 from tensorflow.keras import callbacks, layers, models
 
 warnings.filterwarnings("ignore")
@@ -297,6 +299,19 @@ def evaluate_model(
     auc_macro = roc_auc_score(
         y_test, proba_norm, multi_class="ovr", average="macro", labels=list(range(num_classes))
     )
+    auc_weighted = roc_auc_score(
+        y_test, proba_norm, multi_class="ovr", average="weighted", labels=list(range(num_classes))
+    )
+
+    y_test_bin = label_binarize(y_test, classes=list(range(num_classes)))
+    roc_data = {}
+    auc_rows = []
+    for i, label in enumerate(kelas_asli):
+        fpr, tpr, _ = roc_curve(y_test_bin[:, i], proba_norm[:, i])
+        roc_auc_i = float(auc(fpr, tpr))
+        roc_data[int(label)] = (fpr, tpr, roc_auc_i)
+        auc_rows.append({"Kelas_Asli": int(label), "ROC_AUC_OvR": round(roc_auc_i, 4)})
+    auc_df = pd.DataFrame(auc_rows)
 
     cm = confusion_matrix(y_test, y_pred, labels=list(range(num_classes)))
     report_dict = classification_report(
@@ -314,8 +329,9 @@ def evaluate_model(
         "Recall (weighted)": round(float(rec_weighted), 4),
         "F1-score (weighted)": round(float(f1_weighted), 4),
         "AUC (OvR macro)": round(float(auc_macro), 4),
+        "AUC (OvR weighted)": round(float(auc_weighted), 4),
     }
-    return metrics, cm, report_dict, y_pred, pred_time, eval_time
+    return metrics, cm, report_dict, roc_data, auc_df, pred_time, eval_time
 
 
 def plot_confusion_matrix(cm: np.ndarray, kelas_asli: np.ndarray, title: str, out_path: Path, normalize: bool = False):
@@ -383,6 +399,52 @@ def save_classification_report(report_dict: dict, out_path: Path):
     df_rep.to_csv(out_path, index=False)
 
 
+def plot_roc_curve(roc_data: dict, auc_macro: float, title: str, out_path: Path):
+    fig, ax = plt.subplots(figsize=(8.0, 6.2))
+    all_fpr = np.unique(np.concatenate([v[0] for v in roc_data.values()]))
+    mean_tpr = np.zeros_like(all_fpr)
+    for label, (fpr, tpr, roc_auc_i) in roc_data.items():
+        ax.plot(fpr, tpr, lw=1.4, alpha=0.8, label=f"Kelas {label} (AUC = {roc_auc_i:.4f})")
+        mean_tpr += np.interp(all_fpr, fpr, tpr)
+    mean_tpr /= len(roc_data)
+    ax.plot(all_fpr, mean_tpr, color="black", linestyle="--", lw=2.2, label=f"Macro-average (AUC = {auc_macro:.4f})")
+    ax.plot([0, 1], [0, 1], "k:", lw=1.0, alpha=0.6)
+    ax.set_xlim([0.0, 1.0])
+    ax.set_ylim([0.0, 1.03])
+    ax.set_xlabel("False Positive Rate")
+    ax.set_ylabel("True Positive Rate")
+    ax.set_title(title, fontsize=11)
+    ax.legend(loc="lower right", fontsize=8)
+    ax.grid(alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=300)
+    plt.close(fig)
+
+
+def plot_per_class_metrics(report_dict: dict, kelas_asli: np.ndarray, title: str, out_path: Path):
+    labels = [str(k) for k in kelas_asli]
+    prec = [report_dict[k]["precision"] for k in labels]
+    rec = [report_dict[k]["recall"] for k in labels]
+    f1 = [report_dict[k]["f1-score"] for k in labels]
+    x = np.arange(len(labels))
+    w = 0.26
+
+    fig, ax = plt.subplots(figsize=(10.5, 5.0))
+    ax.bar(x - w, prec, w, label="Precision", color="#4C72B0")
+    ax.bar(x, rec, w, label="Recall", color="#55A868")
+    ax.bar(x + w, f1, w, label="F1-score", color="#C44E52")
+    ax.set_xticks(x)
+    ax.set_xticklabels([f"Kelas {k}" for k in labels])
+    ax.set_ylim(0, 1.08)
+    ax.set_ylabel("Skor")
+    ax.set_title(title, fontsize=11)
+    ax.legend()
+    ax.grid(axis="y", alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=300)
+    plt.close(fig)
+
+
 def _run_single_scenario(
     scenario_num: int,
     scenario_name: str,
@@ -412,7 +474,7 @@ def _run_single_scenario(
 
     model = build_cnn_model(num_features, num_classes, LEARNING_RATE)
     history, train_time = train_model(model, X_tr_cnn, y_train_res, X_val_cnn, y_val, epochs=epochs, batch_size=batch_size)
-    metrics, cm, report_dict, _, pred_time, eval_time = evaluate_model(
+    metrics, cm, report_dict, roc_data, auc_df, pred_time, eval_time = evaluate_model(
         model, X_test_cnn, y_test, kelas_asli, batch_size=batch_size
     )
 
@@ -422,7 +484,10 @@ def _run_single_scenario(
         cm, kelas_asli, f"Normalized Confusion Matrix - {scenario_name}", output_dir / f"{prefix}_confusion_matrix_normalized.png", normalize=True
     )
     plot_training_history(history, scenario_name, output_dir / f"{prefix}_kurva_training.png")
+    plot_roc_curve(roc_data, metrics["AUC (OvR macro)"], f"ROC Curve (OvR) - {scenario_name}", output_dir / f"{prefix}_roc_curve.png")
+    plot_per_class_metrics(report_dict, kelas_asli, f"Metrik Per Kelas - {scenario_name}", output_dir / f"{prefix}_metrik_per_kelas.png")
     save_classification_report(report_dict, output_dir / f"{prefix}_classification_report.csv")
+    auc_df.to_csv(output_dir / f"{prefix}_auc_per_kelas.csv", index=False)
 
     hist_df = pd.DataFrame(history.history)
     hist_df.insert(0, "epoch", range(1, len(hist_df) + 1))

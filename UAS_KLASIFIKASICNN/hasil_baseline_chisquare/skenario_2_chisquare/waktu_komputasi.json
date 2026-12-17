@@ -1,0 +1,10 @@
+{
+  "Waktu_Preprocessing_detik": 5.2451,
+  "Waktu_Feature_Selection_detik": 0.5357,
+  "Waktu_Training_detik": 859.0862,
+  "Waktu_Testing_detik": 2.1854,
+  "Waktu_Evaluasi_detik": 0.7257,
+  "Total_Waktu_detik": 867.7782,
+  "Epoch_Aktual": 30,
+  "Jumlah_Parameter": 236743
+}

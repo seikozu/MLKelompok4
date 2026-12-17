@@ -1,0 +1,13 @@
+{
+  "Skenario": "Skenario 4 : Random Undersampling (RUS) + 1D CNN",
+  "Waktu_Preprocessing_detik": 3.3929,
+  "Waktu_Resampling_detik": 0.0845,
+  "Waktu_Training_detik": 61.5505,
+  "Waktu_Inference_detik": 2.4915,
+  "Waktu_Evaluasi_detik": 0.7925,
+  "Total_Waktu_detik": 68.3119,
+  "Sampel_Training_Resampled": 13846,
+  "Epoch_Aktual": 23,
+  "Batch_Size": 1024,
+  "Jumlah_Parameter_Model": 466119
+}

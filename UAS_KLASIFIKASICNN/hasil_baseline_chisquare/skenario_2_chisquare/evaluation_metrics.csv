@@ -1,0 +1,2 @@
+Akurasi,Balanced_Accuracy,Presisi_Macro,Recall_Macro,F1_Macro,Presisi_Weighted,Recall_Weighted,F1_Weighted,ROC_AUC_Macro,ROC_AUC_Weighted
+0.7683,0.6146,0.7432,0.6146,0.6606,0.7668,0.7683,0.7642,0.9603,0.9081
