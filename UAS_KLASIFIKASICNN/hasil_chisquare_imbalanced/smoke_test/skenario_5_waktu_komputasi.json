@@ -1,0 +1,13 @@
+{
+  "Skenario": "Skenario 5 : Chi-square (25 fitur) + ROS + 1D CNN",
+  "Waktu_Preprocessing_detik": 4.3244,
+  "Waktu_Resampling_detik": 0.0051,
+  "Waktu_Training_detik": 7.0968,
+  "Waktu_Inference_detik": 0.3248,
+  "Waktu_Evaluasi_detik": 0.0592,
+  "Total_Waktu_detik": 11.8103,
+  "Sampel_Training_Resampled": 28553,
+  "Epoch_Aktual": 2,
+  "Batch_Size": 256,
+  "Jumlah_Parameter_Model": 236743
+}

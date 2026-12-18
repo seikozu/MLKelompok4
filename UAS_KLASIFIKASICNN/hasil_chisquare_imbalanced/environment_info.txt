@@ -1,0 +1,10 @@
+Python       : 3.13.15
+Platform     : Windows-11-10.0.26300-SP0
+CPU Count    : 8
+GPU Devices  : None (CPU only)
+NumPy        : 2.5.4
+Pandas       : 3.0.6
+TensorFlow   : 2.21.0
+Joblib       : 1.6.0
+Scikit-learn : 1.9.1
+Imbalanced-learn: 0.14.2
